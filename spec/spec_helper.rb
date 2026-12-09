@@ -1,5 +1,7 @@
 ENV["RAILS_ENV"] = "test"
 
+require "sidekiq"
+
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|
     # This option will default to `true` in RSpec 4. It makes the `description`
@@ -24,4 +26,8 @@ RSpec.configure do |config|
   config.default_formatter = "doc" if config.files_to_run.one?
   config.order = :random
   Kernel.srand config.seed
+
+  config.before do
+    Sidekiq.instance_variable_set(:@config, nil)
+  end
 end
